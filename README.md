@@ -21,10 +21,6 @@ The server is part of the CaptainPDF app. There is nothing else to install, and 
 3. Click **Connect** next to your app (Claude, Cursor…).
 4. Quit and reopen the AI app, then ask: "Summarize the PDF I have open in CaptainPDF."
 
-### One-click bundle (.mcpb)
-
-Download [captainpdf-0.2.5.mcpb](https://github.com/Fleetiqo/captainpdf-mcp/releases/download/v0.2.5/captainpdf-0.2.5.mcpb) and open it with an app that installs MCP bundles, such as Claude for macOS. The bundle holds only a manifest and a small launcher (see [`bundle/`](bundle/)) that starts the MCP server built into CaptainPDF, so CaptainPDF must be installed and **Let AI apps use CaptainPDF** turned on.
-
 ### By hand
 
 The server runs over stdio. Add this entry to your MCP app's configuration (this is what the Connect button writes for Claude and Cursor):

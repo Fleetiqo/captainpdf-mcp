@@ -8,16 +8,5 @@
   "repository": {
     "url": "https://github.com/Fleetiqo/captainpdf-mcp",
     "source": "github"
-  },
-  "packages": [
-    {
-      "registryType": "mcpb",
-      "identifier": "https://github.com/Fleetiqo/captainpdf-mcp/releases/download/v0.2.5/captainpdf-0.2.5.mcpb",
-      "version": "0.2.5",
-      "fileSha256": "fa571411e114cc637adcd71b2996ac2c02bbe79b858ba109f241b1e54066d12a",
-      "transport": {
-        "type": "stdio"
-      }
-    }
-  ]
+  }
 }
