@@ -1,0 +1,9 @@
+#!/bin/sh
+# Starts the MCP server built into the CaptainPDF app (macOS). The app must be installed: https://pdf.captainfile.com
+for app in "$CAPTAINPDF_APP" "/Applications/CaptainPDF.app" "$HOME/Applications/CaptainPDF.app"; do
+  if [ -n "$app" ] && [ -x "$app/Contents/MacOS/CaptainPDF" ]; then
+    exec "$app/Contents/MacOS/CaptainPDF" --mcp
+  fi
+done
+echo "CaptainPDF isn't installed. Download it from https://pdf.captainfile.com, drag it to Applications, then turn on Settings > AI apps > Let AI apps use CaptainPDF." >&2
+exit 1

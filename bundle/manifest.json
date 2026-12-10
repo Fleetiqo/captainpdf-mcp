@@ -1,0 +1,210 @@
+{
+  "manifest_version": "0.2",
+  "name": "captainpdf",
+  "display_name": "CaptainPDF",
+  "version": "0.2.5",
+  "description": "Read, edit, fill, sign, redact, share and send PDFs on your Mac through the CaptainPDF app.",
+  "long_description": "CaptainPDF is a PDF editor for macOS with a built-in MCP server. This bundle connects your AI app to it. CaptainPDF must be installed (download it from https://pdf.captainfile.com) and Settings > AI apps > Let AI apps use CaptainPDF turned on. Tools that send, delete, publish or sign something ask you first in CaptainPDF.",
+  "author": {
+    "name": "CaptainFile",
+    "url": "https://pdf.captainfile.com"
+  },
+  "homepage": "https://pdf.captainfile.com",
+  "documentation": "https://pdf.captainfile.com/help",
+  "support": "https://pdf.captainfile.com/help",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Fleetiqo/captainpdf-mcp"
+  },
+  "server": {
+    "type": "binary",
+    "entry_point": "server/captainpdf-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/server/captainpdf-mcp",
+      "args": [],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "list_open_documents",
+      "description": "The PDFs open in CaptainPDF right now, with their paths and page counts."
+    },
+    {
+      "name": "open_document",
+      "description": "Opens a PDF in a CaptainPDF window so the person can see it."
+    },
+    {
+      "name": "get_document_info",
+      "description": "Pages, page size, title, author, file size, whether it has form fields, text, a password or signatures."
+    },
+    {
+      "name": "read_text",
+      "description": "The text of a PDF, page by page."
+    },
+    {
+      "name": "search_text",
+      "description": "Finds a word or phrase (case-insensitive): each match with its page and line."
+    },
+    {
+      "name": "read_paragraphs",
+      "description": "The paragraphs of one page as CaptainPDF's text editor sees them, each with an id to pass to edit_paragraphs and whether it can be edited."
+    },
+    {
+      "name": "get_page_image",
+      "description": "A picture of one page (PNG), to look at its layout, signatures or pictures."
+    },
+    {
+      "name": "edit_paragraphs",
+      "description": "Rewrites paragraphs of a page in place, in their own font, size and colour, keeping line breaks (\\n). Get the ids from read_paragraphs. The text stays real, searchable text."
+    },
+    {
+      "name": "replace_text",
+      "description": "Replaces every occurrence of a word or phrase in the PDF's paragraphs, in their own fonts (for example a date, a name or an amount)."
+    },
+    {
+      "name": "add_text",
+      "description": "Adds a paragraph of real text on a page. Position in points from the page's top-left corner (1 cm ≈ 28.35 points)."
+    },
+    {
+      "name": "create_pdf",
+      "description": "Makes a new, clean A4 or Letter PDF from Markdown: # headings, **bold**, *italic*, - lists, 1. numbered lists, blank lines between paragraphs, and \"___\" lines for signatures. Use it to turn a contract, letter or report you wrote into a PDF."
+    },
+    {
+      "name": "merge_pdfs",
+      "description": "Joins several PDFs into one, in the order given."
+    },
+    {
+      "name": "extract_pages",
+      "description": "Makes a new PDF with only some pages."
+    },
+    {
+      "name": "delete_pages",
+      "description": "Removes pages. Asks the person first."
+    },
+    {
+      "name": "rotate_pages",
+      "description": "Turns pages by 90, 180 or 270 degrees clockwise."
+    },
+    {
+      "name": "reorder_pages",
+      "description": "Puts the pages in a new order: give every page number once, in the order wanted."
+    },
+    {
+      "name": "insert_blank_page",
+      "description": "Adds a blank page of the same size after a page (0 = at the start)."
+    },
+    {
+      "name": "add_page_numbers",
+      "description": "Writes page numbers (or Bates numbers) at the bottom of every page, as real text."
+    },
+    {
+      "name": "compress_pdf",
+      "description": "Makes the PDF smaller by recompressing its pictures for screen use."
+    },
+    {
+      "name": "list_form_fields",
+      "description": "The fillable fields of a PDF form: name, type, current value, choices."
+    },
+    {
+      "name": "fill_form",
+      "description": "Fills form fields by name (from list_form_fields). Checkboxes take \"yes\" or \"no\"."
+    },
+    {
+      "name": "fill_from_my_details",
+      "description": "Fills the empty name, email, phone, company, address, city, postal code, country and date-of-birth fields with the person's details saved in CaptainPDF (Settings › My details)."
+    },
+    {
+      "name": "sign_document",
+      "description": "Places the person's saved signature (and today's date) on a page. Asks the person first. Default: bottom right of the last page. The copy keeps its text; form fields become part of the page."
+    },
+    {
+      "name": "find_personal_details",
+      "description": "Counts the emails, phone numbers, card and bank numbers (IBAN), and ID and tax numbers in a PDF, per page, before redacting."
+    },
+    {
+      "name": "redact",
+      "description": "True redaction: removes the text (and what's drawn) under black boxes from the file, not just covers it. Kinds: email, phone, card (card and bank numbers, IBAN), id (ID and tax numbers: SIREN/SIRET, VAT, SSN, SIN, GST…). Also exact words or names. Asks the person first."
+    },
+    {
+      "name": "protect_with_password",
+      "description": "Saves a copy that needs a password to open."
+    },
+    {
+      "name": "unlock_pdf",
+      "description": "Saves a copy without the password, given the password."
+    },
+    {
+      "name": "remove_metadata",
+      "description": "Removes the title, author, subject, keywords, creator and producer from a copy."
+    },
+    {
+      "name": "request_signatures",
+      "description": "Sends a PDF to one or more people to sign in their browser (no account needed), in order or all at once. Asks the person first. Returns the tracking link."
+    },
+    {
+      "name": "list_signature_requests",
+      "description": "The signature requests sent from this account, with each signer's status (waiting, sent, viewed, signed, declined)."
+    },
+    {
+      "name": "remind_signer",
+      "description": "Emails a reminder to whoever's turn it is (or one signer). Asks the person first."
+    },
+    {
+      "name": "cancel_signature_request",
+      "description": "Cancels a request: the links stop working. Asks the person first."
+    },
+    {
+      "name": "download_signed",
+      "description": "Saves the signed PDF (with its signing record) once everyone has signed."
+    },
+    {
+      "name": "create_share_link",
+      "description": "Uploads the PDF to captainfile.com and returns a link to it. Options: password, days it works, view only, public (search engines may list it) or private, email the link to people, be told when it's opened. Asks the person first."
+    },
+    {
+      "name": "list_share_links",
+      "description": "The PDF links of this account: views, downloads, expiry."
+    },
+    {
+      "name": "revoke_share_link",
+      "description": "Stops a link at once and deletes the PDF from captainfile.com. Asks the person first."
+    },
+    {
+      "name": "email_draft",
+      "description": "Opens a new email in Mail with the PDF attached, for the person to check and send. Nothing is sent by this tool."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "contract_for_signature",
+      "description": "Draft a contract, make it a PDF with CaptainPDF, and prepare a signature request.",
+      "text": "Write a contract and send it for signature"
+    },
+    {
+      "name": "clean_before_sending",
+      "description": "Redact personal details, remove metadata and compress a PDF.",
+      "text": "Clean a PDF before sending it"
+    },
+    {
+      "name": "fill_and_sign",
+      "description": "Fill a PDF form from saved details, then sign it.",
+      "text": "Fill a form and sign it"
+    }
+  ],
+  "keywords": [
+    "pdf",
+    "macos",
+    "edit",
+    "sign",
+    "redact",
+    "forms"
+  ],
+  "license": "Proprietary",
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ]
+  },
+  "icon": "icon.png"
+}
