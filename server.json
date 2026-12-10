@@ -3,10 +3,21 @@
   "name": "io.github.Fleetiqo/captainpdf",
   "title": "CaptainPDF",
   "description": "Read, edit, fill, sign, redact, share and send PDFs on macOS through the CaptainPDF app.",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "websiteUrl": "https://pdf.captainfile.com/help",
   "repository": {
     "url": "https://github.com/Fleetiqo/captainpdf-mcp",
     "source": "github"
-  }
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Fleetiqo/captainpdf-mcp/releases/download/v0.2.6/captainpdf-0.2.6.mcpb",
+      "version": "0.2.6",
+      "fileSha256": "df4d6b9dadb97a18bacf547fa3223446e9d55b6a31378128ac7c491a57857207",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
 }
