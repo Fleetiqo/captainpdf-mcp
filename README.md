@@ -1,5 +1,7 @@
 # CaptainPDF MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fleetiqo-captainpdf-mcp-6fd50b8f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fleetiqo-captainpdf-mcp-6fd50b8f)
+
 CaptainPDF is a PDF editor for macOS. Its built-in MCP server lets Claude, ChatGPT, Cursor and other MCP apps read, edit, fill, sign, redact, share and send PDFs on your Mac.
 
 The server is part of the CaptainPDF app. There is nothing else to install, and this repository holds documentation only.
